@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Conhecimento que transforma | 3 produtos digitais</title>
+    <meta name="description" content="Escolha entre 3 produtos digitais: Investimentos do Zero, Dinheiro Sob Controle e Kiwify do Zero ao Lucro. Acesse a página de compra ideal para você.">
+    <style>
+        /* ----- RESET & VARIÁVEIS ----- */
+        :root {
+            --bg-dark: #0b0f1c;
+            --bg-card: #131a2a;
+            --bg-card-hover: #1a2338;
+            --text-white: #f5f7fc;
+            --text-light: #b7c0d8;
+            --text-muted: #8e99b8;
+            --primary: #4f7cff;
+            --primary-hover: #3b62e0;
+            --accent-green: #00c48c;
+            --accent-orange: #ffa41b;
+            --accent-purple: #b76eff;
+            --border-radius: 1.75rem;
+            --border-radius-sm: 1.1rem;
+            --shadow-soft: 0 24px 48px -12px rgba(0, 0, 0, 0.45);
+            --shadow-hover: 0 28px 56px -12px rgba(0, 0, 0, 0.65);
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background-image: radial-gradient(circle at 10% 20%, rgba(79, 124, 255, 0.08) 0%, transparent 35%),
+                              radial-gradient(circle at 90% 10%, rgba(183, 110, 255, 0.06) 0%, transparent 30%),
+                              radial-gradient(circle at 50% 80%, rgba(0, 196, 140, 0.05) 0%, transparent 40%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            width: min(1120px, 92%);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* ----- TIPOGRAFIA ----- */
+        h1, h2, h3 {
+            font-weight: 700;
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.6rem);
+            margin-bottom: 1.25rem;
+            background: linear-gradient(135deg, #ffffff 0%, #d6e0ff 80%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 720px;
+            margin-inline: auto;
+        }
+
+        .section-sub {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+        }
+
+        /* ----- HEADER ----- */
+        .header {
+            padding: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            background: rgba(11, 15, 28, 0.75);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-symbol {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #4f7cff, #b76eff);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: white;
+            box-shadow: 0 8px 18px rgba(79, 124, 255, 0.35);
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+        }
+        .logo-text span {
+            background: linear-gradient(135deg, #4f7cff, #c89bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 12px 24px -6px rgba(79, 124, 255, 0.5);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 28px -8px rgba(79, 124, 255, 0.65);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-white);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(79, 124, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            padding: 4.5rem 0 3.5rem;
+            text-align: center;
+        }
+
+        .hero-tagline {
+            display: inline-block;
+            background: rgba(79, 124, 255, 0.15);
+            color: #a8c0ff;
+            padding: 0.35rem 1.2rem;
+            border-radius: 3rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.03em;
+            border: 1px solid rgba(79, 124, 255, 0.25);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ----- SEÇÃO DE PRODUTOS ----- */
+        .products-section {
+            padding: 2rem 0 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        .section-header h2 {
+            margin-bottom: 0.75rem;
+        }
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            padding: 2.2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            text-decoration: none;
+            color: inherit;
+            transform: translateY(0);
+        }
+
+        .product-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            opacity: 0.8;
+        }
+
+        .product-card[data-color="blue"]::after {
+            background: linear-gradient(90deg, #4f7cff, #6c9eff);
+        }
+        .product-card[data-color="green"]::after {
+            background: linear-gradient(90deg, #00c48c, #64d8b2);
+        }
+        .product-card[data-color="purple"]::after {
+            background: linear-gradient(90deg, #b76eff, #d9a6ff);
+        }
+
+        .product-card:hover {
+            background: var(--bg-card-hover);
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        .product-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2.5rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: var(--transition);
+        }
+
+        .product-card[data-color="blue"] .product-icon {
+            background: rgba(79, 124, 255, 0.12);
+            box-shadow: 0 8px 20px rgba(79, 124, 255, 0.2);
+        }
+        .product-card[data-color="green"] .product-icon {
+            background: rgba(0, 196, 140, 0.1);
+            box-shadow: 0 8px 20px rgba(0, 196, 140, 0.15);
+        }
+        .product-card[data-color="purple"] .product-icon {
+            background: rgba(183, 110, 255, 0.12);
+            box-shadow: 0 8px 20px rgba(183, 110, 255, 0.2);
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.01em;
+        }
+
+        .product-desc {
+            color: var(--text-light);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .btn-card {
+            margin-top: auto;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 0.9rem 1.5rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            text-align: center;
+            align-self: stretch;
+        }
+
+        .product-card:hover .btn-card {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-card[data-color="blue"]:hover {
+            background: #4f7cff;
+            border-color: #4f7cff;
+            box-shadow: 0 10px 20px -5px rgba(79, 124, 255, 0.4);
+        }
+        .btn-card[data-color="green"]:hover {
+            background: #00c48c;
+            border-color: #00c48c;
+            box-shadow: 0 10px 20px -5px rgba(0, 196, 140, 0.4);
+        }
+        .btn-card[data-color="purple"]:hover {
+            background: #b76eff;
+            border-color: #b76eff;
+            box-shadow: 0 10px 20px -5px rgba(183, 110, 255, 0.45);
+        }
+
+        /* ----- SEÇÃO COMPARAÇÃO ----- */
+        .comparison-section {
+            padding: 3.5rem 0 5rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .comparison-item {
+            background: var(--bg-card);
+            border-radius: var(--border-radius-sm);
+            padding: 2rem 1.8rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+        .comparison-item:hover {
+            background: var(--bg-card-hover);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .comparison-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+        .comparison-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        .comparison-item p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-comparison {
+            display: inline-block;
+            padding: 0.65rem 1.6rem;
+            border-radius: 2rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-comparison:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* ----- RODAPÉ ----- */
+        .footer {
+            background: #070a14;
+            padding: 3.5rem 0 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 320px;
+            margin-top: 0.8rem;
+        }
+        .footer-brand .logo-text {
+            font-size: 1.5rem;
+        }
+
+        .footer h5 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.98rem;
+            display: inline-block;
+        }
+        .footer-links a:hover {
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .digital-badge {
+            background: rgba(0, 196, 140, 0.1);
+            color: #00c48c;
+            padding: 0.25rem 0.9rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 1px solid rgba(0, 196, 140, 0.2);
+        }
+
+        /* ----- RESPONSIVIDADE EXTRA ----- */
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .product-card {
+                min-height: 380px;
+                padding: 1.8rem;
+            }
+            .btn {
+                padding: 0.7rem 1.3rem;
+                font-size: 0.95rem;
+            }
+        }
+        @media (min-width: 1400px) {
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="logo-area">
+                <div class="logo-symbol">✦</div>
+                <div class="logo-text"><span>Trilha</span> Digital</div>
+            </div>
+            <div class="header-cta">
+                <a href="#produtos" class="btn btn-outline">Escolher produto</a>
+                <a href="#comparacao" class="btn btn-primary">Comparar</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero container">
+        <div class="hero-tagline">🎯 Educação financeira & produtos digitais</div>
+        <h1>Escolha o conhecimento que pode <br>transformar seus resultados.</h1>
+        <p class="hero-description">Selecione entre 3 produtos digitais completos, cada um focado em uma área essencial: investimentos, controle financeiro ou negócios com a Kiwify.</p>
+    </section>
+
+    <!-- SEÇÃO DE PRODUTOS (CARDS) -->
+    <section class="products-section" id="produtos">
+        <div class="container">
+            <div class="section-header">
+                <h2>Escolha seu produto</h2>
+                <p class="section-sub">Clique em qualquer card para acessar a página de compra oficial.</p>
+            </div>
+            <div class="cards-grid">
+                <!-- Card 1: Investimentos do Zero -->
+                <a href="https://ivestimentosdozerocompra.netlify.app" target="_blank" rel="noopener noreferrer" class="product-card" data-color="blue" style="text-decoration: none; color: inherit;">
+                    <div class="product-icon">📈</div>
+                    <h3 class="product-title">Investimentos do Zero</h3>
+                    <p class="product-desc">Aprenda os fundamentos dos investimentos de forma simples, organizada e direta. Ideal para quem está começando agora.</p>
+                    <span class="btn-card" data-color="blue">Quero conhecer</span>
+                </a>
+
+                <!-- Card 2: Dinheiro Sob Controle -->
+                <a href="https://dinheirosobcontrolecompra.netlify.app" target="_blank" rel="noopener noreferrer" class="product-card" data-color="green" style="text-decoration: none; color: inherit;">
+                    <div class="product-icon">💰</div>
+                    <h3 class="product-title">Dinheiro Sob Controle</h3>
+                    <p class="product-desc">Organize suas finanças, controle seus gastos e construa um planejamento financeiro sólido e realista.</p>
+                    <span class="btn-card" data-color="green">Quero conhecer</span>
+                </a>
+
+                <!-- Card 3: Kiwify do Zero ao Lucro -->
+                <a href="https://kiwifydozeroaolucrocompra.netlify.app" target="_blank" rel="noopener noreferrer" class="product-card" data-color="purple" style="text-decoration: none; color: inherit;">
+                    <div class="product-icon">🚀</div>
+                    <h3 class="product-title">Kiwify do Zero ao Lucro</h3>
+                    <p class="product-desc">Descubra como funciona a Kiwify, produtos digitais, estratégias de vendas e divulgação para gerar lucro.</p>
+                    <span class="btn-card" data-color="purple">Comprar agora</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE COMPARAÇÃO -->
+    <section class="comparison-section" id="comparacao">
+        <div class="container">
+            <div class="section-header">
+                <h2>Para quem é cada produto?</h2>
+                <p class="section-sub">Encontre o que mais combina com seu momento e objetivo.</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-icon">📊</div>
+                    <h4>Investimentos do Zero</h4>
+                    <p>Para quem quer começar a entender investimentos e sair do zero com segurança.</p>
+                    <a href="https://ivestimentosdozerocompra.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-comparison">Acessar produto</a>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-icon">🗂️</div>
+                    <h4>Dinheiro Sob Controle</h4>
+                    <p>Para quem quer organizar melhor sua vida financeira e ter planejamento real.</p>
+                    <a href="https://dinheirosobcontrolecompra.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-comparison">Acessar produto</a>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-icon">💻</div>
+                    <h4>Kiwify do Zero ao Lucro</h4>
+                    <p>Para quem quer aprender sobre produtos digitais e vendas pela Kiwify do zero.</p>
+                    <a href="https://kiwifydozeroaolucrocompra.netlify.app" target="_blank" rel="noopener noreferrer" class="btn-comparison">Acessar produto</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-area" style="margin-bottom: 0.5rem;">
+                        <div class="logo-symbol" style="width:36px; height:36px; font-size:1.1rem;">✦</div>
+                        <div class="logo-text" style="font-size:1.3rem;"><span>Trilha</span> Digital</div>
+                    </div>
+                    <p>Produtos digitais focados em educação financeira e negócios online. Escolha o caminho certo para transformar sua relação com o dinheiro.</p>
+                </div>
+                <div>
+                    <h5>Produtos</h5>
+                    <ul class="footer-links">
+                        <li><a href="https://ivestimentosdozerocompra.netlify.app" target="_blank" rel="noopener noreferrer">Investimentos do Zero</a></li>
+                        <li><a href="https://dinheirosobcontrolecompra.netlify.app" target="_blank" rel="noopener noreferrer">Dinheiro Sob Controle</a></li>
+                        <li><a href="https://kiwifydozeroaolucrocompra.netlify.app" target="_blank" rel="noopener noreferrer">Kiwify do Zero ao Lucro</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Informações</h5>
+                    <ul class="footer-links">
+                        <li><a href="#produtos">Ver todos os produtos</a></li>
+                        <li><a href="#comparacao">Comparar indicações</a></li>
+                        <li><span class="digital-badge">💻 Produtos 100% digitais</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Trilha Digital. Todos os direitos reservados.</span>
+                <span style="color:#8e99b8;">Acesso imediato • Garantia de 7 dias • Compra segura</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript para interações extras (opcional, mantém organização) -->
+    <script>
+        (function() {
+            // Garante que qualquer card clicável funcione, mesmo se houver elementos aninhados.
+            // Os cards já são âncoras <a>, mas para garantir que áreas filhas não atrapalhem:
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Se o clique foi em um botão interno, não faz nada (o botão já navega)
+                    if (e.target.closest('.btn-card')) {
+                        return;
+                    }
+                    // Caso contrário, aciona o link do card
+                    const href = card.getAttribute('href');
+                    if (href && href !== '#') {
+                        window.open(href, '_blank', 'noopener,noreferrer');
+                    }
+                });
+                // Impede que o clique no botão interno dispare o evento do card duas vezes
+                const btn = card.querySelector('.btn-card');
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        const href = card.getAttribute('href');
+                        if (href) {
+                            window.open(href, '_blank', 'noopener,noreferrer');
+                        }
+                    });
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
